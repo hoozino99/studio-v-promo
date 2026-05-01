@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio V &mdash; Virtual Production Stage | 스튜디오큐브</title>
+  <meta name="description" content="스튜디오큐브 V동 &mdash; LED 볼륨 기반 버추얼 프로덕션 스테이지. 영화, 드라마, 광고, 이벤트 촬영 문의.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-grad" aria-hidden="true"></div>
+<div class="c-ring" id="cRing"></div>
+<div class="c-dot"  id="cDot"></div>
+
+<nav class="p-dots" id="pDots" aria-label="섹션 이동">
+  <button class="p-dot" data-sec="hero"     title="Hero"></button>
+  <button class="p-dot" data-sec="intro"    title="소개"></button>
+  <button class="p-dot" data-sec="tech"     title="기술"></button>
+  <button class="p-dot" data-sec="showreel" title="쇼릴"></button>
+</nav>
+
+<div class="nav__mob" id="navMob">
+  <a href="./index.html">STUDIO</a>
+  <a href="./ledwall.html">LED WALL SPACE</a>
+  <a href="./portfolio.html">PORTFOLIO</a>
+  <a href="./contact.html">CONTACT</a>
+</div>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav__row">
+      <a href="./index.html" class="nav__logo">STUDIO <b>V</b></a>
+      <nav>
+        <ul class="nav__links">
+          <li><a href="./index.html" class="is-active">STUDIO</a></li>
+          <li><a href="./ledwall.html">LED WALL SPACE</a></li>
+          <li><a href="./portfolio.html">PORTFOLIO</a></li>
+          <li><a href="./contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <div class="nav__right">
+        <a href="./contact.html" class="btn btn--ghost">문의하기</a>
+        <button class="nav__ham" id="navHam" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO — background image removed -->
+<section class="hero" id="hero">
+  <div class="hero__wm" id="heroWm">STUDIO V</div>
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__tag">
+        <div class="hero__tag-line"></div>
+        <span>Virtual Production Stage &mdash; Daejeon, Korea</span>
+      </div>
+      <h1 class="hero__h1 reveal is-visible">
+        Beyond<br><em>Reality</em>,<br>Inside <em>Studio&nbsp;V.</em>
+      </h1>
+      <p class="hero__sub reveal is-visible">
+        스튜디오큐브 V동 &mdash; 667평 규모 LED 볼륨 기반 버추얼 프로덕션 스테이지.<br>
+        메인 LED 월과 천장 LED를 중심으로 실시간 촬영 환경을 구성합니다.
+      </p>
+      <div class="hero__btns reveal is-visible">
+        <a href="./portfolio.html"   class="btn btn--primary">포트폴리오 보기</a>
+        <a href="./contact.html" class="btn btn--ghost">촬영 문의</a>
+      </div>
+    </div>
+  </div>
+  <ul class="hero__cats">
+    <li class="cat">
+      <img src="assets/overview-1.jpg" alt="영화·드라마" class="cat__img" loading="lazy">
+      <div class="cat__shade"></div>
+      <div class="cat__body">
+        <span class="cat__n">01</span>
+        <span class="cat__lbl">FILM &middot; DRAMA</span>
+        <span class="cat__ko">영화 / 드라마</span>
+      </div>
+      <span class="cat__arr">&#x2192;</span>
+    </li>
+    <li class="cat">
+      <img src="assets/overview-3.jpg" alt="광고" class="cat__img" loading="lazy">
+      <div class="cat__shade"></div>
+      <div class="cat__body">
+        <span class="cat__n">02</span>
+        <span class="cat__lbl">COMMERCIAL</span>
+        <span class="cat__ko">광고</span>
+      </div>
+      <span class="cat__arr">&#x2192;</span>
+    </li>
+    <li class="cat">
+      <img src="assets/gallery-1.jpg" alt="행사·라이브" class="cat__img" loading="lazy">
+      <div class="cat__shade"></div>
+      <div class="cat__body">
+        <span class="cat__n">03</span>
+        <span class="cat__lbl">EVENT &middot; LIVE</span>
+        <span class="cat__ko">행사 / 라이브</span>
+      </div>
+      <span class="cat__arr">&#x2192;</span>
+    </li>
+  </ul>
+  <div class="hero__scroll">
+    <div class="hero__scroll-bar"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+  <div class="intro__bg-num" aria-hidden="true">01</div>
+  <div class="container">
+    <div class="intro__inner reveal">
+      <span class="eyebrow" style="margin-bottom:20px">스튜디오큐브 V동 소개</span>
+      <h2 class="intro__h2">현실을 <span class="hl">확장</span>하는<br>버추얼 프로덕션 스테이지</h2>
+      <p class="intro__body">
+        스튜디오큐브 V동은 대전에 위치한 최첨단 LED 볼륨 버추얼 프로덕션 스테이지입니다.
+        언리얼 엔진 기반의 실시간 렌더링과 카메라 트래킹 기술로 영화, 드라마, 광고,
+        이벤트 등 다양한 영상 제작에 대응하는 실시간 촬영 환경을 제공합니다.
+      </p>
+      <div class="intro__stats">
+        <div>
+          <div class="stat__val">667<span>평</span></div>
+          <div class="stat__lbl">Studio Scale</div>
+        </div>
+        <div>
+          <div class="stat__val">Pixera</div>
+          <div class="stat__lbl">Media Server</div>
+        </div>
+        <div>
+          <div class="stat__val">Unreal<span>UE</span></div>
+          <div class="stat__lbl">Multi-Version Pipeline</div>
+        </div>
+      </div>
+      <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#tech" class="btn btn--ghost">기술 사양 보기 &#x2192;</a>
+        <a href="./portfolio.html"      class="btn btn--ghost">포트폴리오 보기 &#x2192;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="tech page-sec" id="tech">
+  <div class="tech__scan-lines" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Real-Time<br>Virtual Production</h2>
+      <p>Pixera 미디어서버, Unreal Engine 파이프라인, 카메라 트래킹을 기반으로 LED 볼륨 촬영 환경을 운용합니다.</p>
+    </div>
+    <div class="tech__grid reveal">
+      <ul class="tech__feats">
+        <li class="tech__feat">
+          <span class="tech__feat-n">01</span>
+          <div>
+            <h3>LED VOLUME</h3>
+            <p>667평(2,204㎡) 규모 스튜디오 공간에서 LED 월 중심의 버추얼 프로덕션 환경을 구성합니다. 길이 60m×높이 8m 메인 LED 월(21K×3K 해상도)과 21×15m 천장 LED를 통해 완전한 몰입형 촬영 환경을 구현합니다.</p>
+          </div>
+        </li>
+        <li class="tech__feat">
+          <span class="tech__feat-n">02</span>
+          <div>
+            <h3>CAMERA TRACKING</h3>
+            <p>STYPE REDSPY 카메라 트래킹으로 실시간 시점 매핑. 카메라 움직임에 완벽히 동기화된 가상 환경을 제공합니다.</p>
+          </div>
+        </li>
+        <li class="tech__feat">
+          <span class="tech__feat-n">03</span>
+          <div>
+            <h3>PIXERA + UNREAL PIPELINE</h3>
+            <p>Pixera 미디어서버와 Unreal Engine을 함께 운용하는 실시간 파이프라인. 프로젝트 요구에 따라 Unreal의 다양한 버전을 선택해 적용합니다.</p>
+          </div>
+        </li>
+        <li class="tech__feat">
+          <span class="tech__feat-n">04</span>
+          <div>
+            <h3>FLEXIBLE ENVIRONMENT</h3>
+            <p>프로젝트 요구에 맞춘 배경 콘텐츠와 조명 세팅을 구성해 한 공간에서 여러 촬영 콘셉트에 대응합니다.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="compare" id="cmpSlider">
+        <div class="compare__layer compare__layer--after">
+          <img src="assets/overview-2.jpg" alt="Virtual Production" loading="lazy">
+        </div>
+        <div class="compare__layer compare__layer--before" id="cmpBefore">
+          <img src="assets/overview-1.jpg" alt="Studio Stage" loading="lazy">
+        </div>
+        <div class="compare__handle" id="cmpHandle">
+          <div class="compare__btn">&#x27FA;</div>
+        </div>
+        <span class="compare__lbl compare__lbl--l">STAGE</span>
+        <span class="compare__lbl compare__lbl--r">VIRTUAL</span>
+      </div>
+    </div>
+    <dl class="tech__specs reveal">
+      <div class="sbar"><dt>Studio Scale</dt><dd>667평 (2,204㎡) / 34.5×63.9m / 층고 16m</dd></div>
+      <div class="sbar"><dt>Main LED Wall</dt><dd>60×8m / 21K×3K / Pixel Pitch 2.6mm</dd></div>
+      <div class="sbar"><dt>Ceiling LED</dt><dd>21×15m / 높이 0.5~8.6m 조절</dd></div>
+      <div class="sbar"><dt>Color &amp; Brightness</dt><dd>REC.709 / Rec.2020 / DCI-P3 / 300–1,600nits</dd></div>
+      <div class="sbar"><dt>Media Server</dt><dd>Pixera</dd></div>
+      <div class="sbar"><dt>Render Pipeline</dt><dd>Unreal Engine (Multi-Version)</dd></div>
+      <div class="sbar"><dt>Camera System</dt><dd>STYPE REDSPY</dd></div>
+      <div class="sbar"><dt>Production Mode</dt><dd>Real-time VP / ICVFX</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- SHOWREEL -->
+<section class="showreel" id="showreel" style="min-height:100svh">
+  <div class="showreel__bg">
+    <video class="showreel__vid" id="bgVid" autoplay muted loop playsinline preload="metadata"
+           poster="assets/video/showreel-poster.jpg">
+      <source src="assets/video/showreel-web.mp4" type="video/mp4">
+    </video>
+    <div class="showreel__veil"></div>
+  </div>
+  <div class="container">
+    <div class="showreel__inner reveal is-visible">
+      <button class="showreel__play" id="srlBtn" aria-label="쇼릴 재생">&#9654;</button>
+      <h2 class="showreel__h">Studio&nbsp;V<br>Showreel&nbsp;2025</h2>
+      <p class="showreel__sub">스튜디오큐브 V동의 모든 순간</p>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div class="vmodal" id="vModal" role="dialog" aria-modal="true" aria-label="쇼릴 영상">
+  <div class="vmodal__box">
+    <button class="vmodal__close" id="vClose">ESC &mdash; 닫기</button>
+    <video class="vmodal__vid" id="mVid" controls>
+      <source src="assets/video/showreel-web.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<footer class="footer footer--mini">
+  <div class="container">
+    <div class="footer__row">
+      <div class="footer__logo">STUDIO <b>V</b>
+        <span style="font-size:10px;color:var(--text-40);font-family:'JetBrains Mono',monospace;font-weight:400;margin-left:10px;">by 스튜디오큐브</span>
+      </div>
+      <p class="footer__copy">&copy; 2025 KOCCA StudioCube.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="./assets/main.js"></script>
+<script>
+'use strict';
+gsap.to('#heroWm',{y:-130,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero__inner',{y:-50,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'35% top',end:'bottom top',scrub:true}});
+// Compare slider
+(function(){
+  var slider=document.getElementById('cmpSlider'),before=document.getElementById('cmpBefore'),handle=document.getElementById('cmpHandle');
+  if(!slider)return;
+  var drag=false;
+  function setP(p){p=Math.max(4,Math.min(96,p));before.style.clipPath='inset(0 '+(100-p)+'% 0 0)';handle.style.left=p+'%';}
+  function fromX(x){setP(((x-slider.getBoundingClientRect().left)/slider.getBoundingClientRect().width)*100);}
+  slider.addEventListener('mousedown',function(e){drag=true;fromX(e.clientX);});
+  slider.addEventListener('touchstart',function(e){drag=true;fromX(e.touches[0].clientX);},{passive:true});
+  window.addEventListener('mousemove',function(e){if(drag)fromX(e.clientX);});
+  window.addEventListener('touchmove',function(e){if(drag)fromX(e.touches[0].clientX);},{passive:true});
+  window.addEventListener('mouseup',function(){drag=false;});
+  window.addEventListener('touchend',function(){drag=false;});
+  ScrollTrigger.create({trigger:slider,start:'top 72%',once:true,onEnter:function(){
+    var o={p:50};
+    gsap.timeline()
+      .to(o,{p:22,duration:1.1,ease:'power2.inOut',onUpdate:function(){setP(o.p);}})
+      .to(o,{p:78,duration:1.0,ease:'power2.inOut',onUpdate:function(){setP(o.p);},delay:.25})
+      .to(o,{p:50,duration:.8,ease:'power2.out',onUpdate:function(){setP(o.p);},delay:.2});
+  }});
+})();
+// Showreel modal
+var vModal=document.getElementById('vModal'),mVid=document.getElementById('mVid');
+document.getElementById('srlBtn').addEventListener('click',function(){vModal.classList.add('open');mVid.play();document.body.style.overflow='hidden';});
+function closeModal(){vModal.classList.remove('open');mVid.pause();mVid.currentTime=0;document.body.style.overflow='';}
+document.getElementById('vClose').addEventListener('click',closeModal);
+vModal.addEventListener('click',function(e){if(e.target===vModal)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vModal.classList.contains('open'))closeModal();});
+// Page dots
+var SECS=['hero','intro','tech','showreel'];
+var pDots=document.querySelectorAll('.p-dot');
+pDots.forEach(function(d,i){d.addEventListener('click',function(){var t=document.getElementById(SECS[i]);if(t)lenis.scrollTo(t,{offset:-72});});});
+SECS.forEach(function(id,i){var el=document.getElementById(id);if(!el)return;ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',onEnter:function(){pDots.forEach(function(d){d.classList.remove('on');});if(pDots[i])pDots[i].classList.add('on');},onEnterBack:function(){pDots.forEach(function(d){d.classList.remove('on');});if(pDots[i])pDots[i].classList.add('on');}});});
+if(pDots[0])pDots[0].classList.add('on');
+</script>
+</body>
+</html>

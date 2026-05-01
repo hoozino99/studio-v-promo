@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio &mdash; Studio V | 스튜디오큐브</title>
+  <meta name="description" content="스튜디오 V 포트폴리오 &mdash; 영화, 드라마, 광고, 이벤트 버추얼 프로덕션 작품.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-grad" aria-hidden="true"></div>
+<div class="c-ring" id="cRing"></div>
+<div class="c-dot"  id="cDot"></div>
+
+<div class="nav__mob" id="navMob">
+  <a href="./index.html">STUDIO</a>
+  <a href="./ledwall.html">LED WALL SPACE</a>
+  <a href="./portfolio.html">PORTFOLIO</a>
+  <a href="./contact.html">CONTACT</a>
+</div>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav__row">
+      <a href="./index.html" class="nav__logo">STUDIO <b>V</b></a>
+      <nav>
+        <ul class="nav__links">
+          <li><a href="./index.html">STUDIO</a></li>
+          <li><a href="./ledwall.html">LED WALL SPACE</a></li>
+          <li><a href="./portfolio.html" class="is-active">PORTFOLIO</a></li>
+          <li><a href="./contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <div class="nav__right">
+        <a href="./contact.html" class="btn btn--ghost">문의하기</a>
+        <button class="nav__ham" id="navHam" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Header -->
+<div class="page-hero">
+  <div class="page-hero__wm">PORTFOLIO</div>
+  <div class="container">
+    <span class="eyebrow">03 &mdash; Portfolio</span>
+    <h1 class="page-hero__h1">Use<br>Cases</h1>
+  </div>
+</div>
+
+<!-- WORKS SECTION -->
+<section class="works page-sec" id="works">
+  <div class="container">
+    <div class="works__top">
+      <div class="section-head reveal" style="margin-bottom:0">
+        <p>브로슈어 기준 스튜디오 V가 대응하는 주요 제작 유형과 LED 볼륨 활용 예시입니다.</p>
+      </div>
+      <nav class="works__filter" role="tablist" aria-label="포트폴리오 필터">
+        <button class="fbtn on" data-f="all"        role="tab">ALL</button>
+        <button class="fbtn"    data-f="film"       role="tab">FILM &middot; DRAMA</button>
+        <button class="fbtn"    data-f="commercial" role="tab">COMMERCIAL</button>
+        <button class="fbtn"    data-f="event"      role="tab">EVENT &middot; LIVE</button>
+      </nav>
+    </div>
+    <div class="works__grid" id="wGrid"></div>
+    <div class="works__more reveal">
+      <a href="./contact.html" class="btn btn--ghost">프로젝트 문의 &#x2192;</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer footer--mini">
+  <div class="container">
+    <div class="footer__row">
+      <div class="footer__logo">STUDIO <b>V</b>
+        <span style="font-size:10px;color:var(--text-40);font-family:'JetBrains Mono',monospace;font-weight:400;margin-left:10px;">by 스튜디오큐브</span>
+      </div>
+      <p class="footer__copy">&copy; 2025 KOCCA StudioCube.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="./assets/main.js"></script>
+<script>
+'use strict';
+var WORKS=[
+  {id:'w01',cat:'film',title:'영화 촬영 활용',client:'제작 상담 시 협의',date:'Studio V',loc:'대전 스튜디오큐브 V동',tech:'60×8m Main LED &middot; 21K×3K &middot; Camera Tracking',img:'assets/overview-1.jpg',eimg:'assets/overview-1.jpg',thumbs:['assets/sequence/seq-1.jpg','assets/sequence/seq-2.jpg','assets/sequence/seq-3.jpg','assets/sequence/seq-4.jpg'],num:'01'},
+  {id:'w02',cat:'film',title:'드라마 촬영 활용',client:'제작 상담 시 협의',date:'Studio V',loc:'대전 스튜디오큐브 V동',tech:'LED Volume &middot; STYPE REDSPY &middot; Unreal Pipeline',img:'assets/hero-clean-final.jpg',eimg:'assets/hero-clean-final.jpg',thumbs:['assets/sequence/seq-1.jpg','assets/sequence/seq-2.jpg','assets/sequence/seq-3.jpg'],num:'02'},
+  {id:'w03',cat:'commercial',title:'광고 촬영 활용',client:'제작 상담 시 협의',date:'Studio V',loc:'대전 스튜디오큐브 V동',tech:'Pixera Media Server &middot; LED Playback &middot; Real-time Preview',img:'assets/hero-main-04.png',eimg:'assets/hero-main-04.png',thumbs:['assets/sequence/seq-1.jpg','assets/sequence/seq-2.jpg'],num:'03'},
+  {id:'w04',cat:'commercial',title:'브랜드 필름 활용',client:'제작 상담 시 협의',date:'Studio V',loc:'대전 스튜디오큐브 V동',tech:'LED Volume &middot; Lighting Coordination &middot; Unreal Pipeline',img:'assets/overview-3.jpg',eimg:'assets/overview-3.jpg',thumbs:['assets/sequence/seq-1.jpg','assets/sequence/seq-2.jpg','assets/sequence/seq-3.jpg'],num:'04'},
+  {id:'w05',cat:'event',title:'행사 촬영 활용',client:'제작 상담 시 협의',date:'Studio V',loc:'대전 스튜디오큐브 V동',tech:'21×15m Ceiling LED &middot; Main LED Wall &middot; Live Operation',img:'assets/gallery-1.jpg',eimg:'assets/gallery-1.jpg',thumbs:['assets/sequence/seq-1.jpg','assets/sequence/seq-2.jpg','assets/sequence/seq-3.jpg','assets/sequence/seq-4.jpg'],num:'05'},
+  {id:'w06',cat:'event',title:'라이브 콘텐츠 활용',client:'제작 상담 시 협의',date:'Studio V',loc:'대전 스튜디오큐브 V동',tech:'LED Volume &middot; Pixera &middot; Real-time Production',img:'assets/gallery-2.jpg',eimg:'assets/gallery-2.jpg',thumbs:['assets/sequence/seq-1.jpg','assets/sequence/seq-2.jpg'],num:'06'}
+];
+var CAT_LABEL={'film':'FILM &middot; DRAMA','commercial':'COMMERCIAL','event':'EVENT &middot; LIVE'};
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function renderWorks(f){
+  var g=document.getElementById('wGrid');g.innerHTML='';
+  var list=f==='all'?WORKS:WORKS.filter(function(w){return w.cat===f;});
+  list.forEach(function(w,i){
+    var el=document.createElement('article');
+    el.className='wcard reveal';el.dataset.id=w.id;el.setAttribute('tabindex','0');el.style.transitionDelay=(i*.07)+'s';
+    var catLabel=CAT_LABEL[w.cat]||w.cat;
+    el.innerHTML='<img src="'+w.img+'" alt="'+esc(w.title)+'" class="wcard__img" loading="lazy">'
+      +'<div class="wcard__shade"></div>'
+      +'<span class="wcard__n">'+w.num+'</span>'
+      +'<span class="wcard__ico">&#8599;</span>'
+      +'<div class="wcard__body">'
+        +'<span class="wcard__tag">'+catLabel+'</span>'
+        +'<h3 class="wcard__title">'+esc(w.title)+'</h3>'
+        +'<span class="wcard__meta">'+esc(w.loc)+'</span>'
+      +'</div>';
+    el.addEventListener('click',function(){toggleExpand(w,el);});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter')toggleExpand(w,el);});
+    g.appendChild(el);
+  });
+  setTimeout(function(){g.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-visible');});},40);
+}
+var openX=null;
+function toggleExpand(w,card){
+  var g=document.getElementById('wGrid');
+  if(openX){var same=openX._card===card;openX.classList.remove('open');var cl=openX;setTimeout(function(){cl.remove();},580);openX=null;if(same)return;}
+  var cards=[].slice.call(g.querySelectorAll('.wcard'));
+  var idx=cards.indexOf(card);
+  var cols=window.innerWidth>=1024?3:window.innerWidth>=640?2:1;
+  var last=Math.min(Math.ceil((idx+1)/cols)*cols-1,cards.length-1);
+  var p=document.createElement('div');p.className='wexpand';p._card=card;
+  var thumbsHtml=w.thumbs.map(function(t){return '<img src="'+t+'" class="wexpand__thumb" loading="lazy" alt="">';}).join('');
+  var catLabel=CAT_LABEL[w.cat]||w.cat;
+  p.innerHTML='<div class="wexpand__row">'
+    +'<dl class="wexpand__meta">'
+      +'<div class="wmeta"><dt>PROJECT</dt><dd>'+esc(w.title)+'</dd></div>'
+      +'<div class="wmeta"><dt>CATEGORY</dt><dd>'+catLabel+'</dd></div>'
+      +'<div class="wmeta"><dt>DATE</dt><dd>'+w.date+'</dd></div>'
+      +'<div class="wmeta"><dt>LOCATION</dt><dd>'+esc(w.loc)+'</dd></div>'
+      +'<div class="wmeta"><dt>TECHNOLOGY</dt><dd>'+w.tech+'</dd></div>'
+    +'</dl>'
+    +'<div class="wexpand__main">'
+      +'<img src="'+w.eimg+'" alt="'+esc(w.title)+'" class="wexpand__img" loading="lazy">'
+      +'<div class="wexpand__thumbs">'+thumbsHtml+'</div>'
+    +'</div>'
+  +'</div>'
+  +'<button class="wexpand__close" aria-label="닫기">&#x2715;</button>';
+  cards[last].after(p);openX=p;
+  requestAnimationFrame(function(){
+    p.classList.add('open');
+    setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'nearest'});},100);
+  });
+  p.querySelector('.wexpand__close').addEventListener('click',function(){
+    p.classList.remove('open');setTimeout(function(){p.remove();openX=null;},580);
+  });
+}
+document.querySelectorAll('.fbtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    if(openX){openX.remove();openX=null;}
+    renderWorks(b.dataset.f);
+  });
+});
+renderWorks('all');
+</script>
+</body>
+</html>

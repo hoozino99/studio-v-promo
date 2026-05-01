@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &mdash; Studio V | 스튜디오큐브</title>
+  <meta name="description" content="스튜디오 V 촬영 문의 &mdash; 영화, 드라마, 광고, 이벤트 버추얼 프로덕션 프로젝트 상담.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-grad" aria-hidden="true"></div>
+<div class="c-ring" id="cRing"></div>
+<div class="c-dot"  id="cDot"></div>
+
+<div class="nav__mob" id="navMob">
+  <a href="./index.html">STUDIO</a>
+  <a href="./ledwall.html">LED WALL SPACE</a>
+  <a href="./portfolio.html">PORTFOLIO</a>
+  <a href="./contact.html">CONTACT</a>
+</div>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav__row">
+      <a href="./index.html" class="nav__logo">STUDIO <b>V</b></a>
+      <nav>
+        <ul class="nav__links">
+          <li><a href="./index.html">STUDIO</a></li>
+          <li><a href="./ledwall.html">LED WALL SPACE</a></li>
+          <li><a href="./portfolio.html">PORTFOLIO</a></li>
+          <li><a href="./contact.html" class="is-active">CONTACT</a></li>
+        </ul>
+      </nav>
+      <div class="nav__right">
+        <a href="./contact.html" class="btn btn--ghost">문의하기</a>
+        <button class="nav__ham" id="navHam" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Header -->
+<div class="page-hero">
+  <div class="page-hero__wm">CONTACT</div>
+  <div class="container">
+    <span class="eyebrow">05 &mdash; Contact</span>
+    <h1 class="page-hero__h1">Let&rsquo;s<br>Create.</h1>
+  </div>
+</div>
+
+<!-- PARTNERS -->
+<section class="partners page-sec" id="partners">
+  <div class="partners__lbl">
+    <span class="eyebrow">Partners &amp; Clients</span>
+  </div>
+  <div class="mq-wrap">
+    <div class="mq-track" id="mqTrack">
+      <img src="assets/logo-strip/kocca-new.png"  alt="KOCCA"        loading="lazy">
+      <img src="assets/logo-strip/mcst-new.png"   alt="문화체육관광부" loading="lazy">
+      <img src="assets/logo-strip/pgk-new.jpg"    alt="PGK"          loading="lazy">
+      <img src="assets/logo-strip/xon.png"        alt="XON"          loading="lazy">
+      <img src="assets/logo-strip/dexter.png"     alt="Dexter Studios" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact page-sec" id="contact">
+  <div class="contact__blob contact__blob--1"></div>
+  <div class="contact__blob contact__blob--2"></div>
+  <div class="container">
+    <div class="contact__inner reveal">
+      <h2 class="contact__h">프로젝트를<br>함께 만들어요</h2>
+          <p class="contact__sub">
+            영화, 드라마, 광고, 이벤트 등 모든 버추얼 프로덕션 프로젝트에 대한 문의를 받고 있습니다.
+          </p>
+      <div class="contact__btns">
+        <a href="mailto:virtual@kocca.kr" class="btn btn--warm">이메일 문의</a>
+        <a href="tel:042-719-6104"                class="btn btn--ghost">전화 문의</a>
+      </div>
+      <dl class="contact__info">
+        <div><dt>Inquiry Mail</dt><dd>virtual@kocca.kr</dd></div>
+        <div><dt>Phone</dt><dd>042-719-6104</dd></div>
+        <div><dt>Address</dt><dd>대전광역시 유성구 대덕대로 480</dd></div>
+        <div><dt>Response SLA</dt><dd>영업일 기준 24시간 내 1차 회신</dd></div>
+      </dl>
+      <div class="contact__grid">
+        <article class="contact__card">
+          <h3>오시는길 / 미팅 안내</h3>
+          <p>방문 미팅은 사전 예약제로 운영됩니다. 프로젝트 성격에 따라 스튜디오 현장 미팅 또는 온라인 미팅을 진행합니다.</p>
+          <ul class="contact__list">
+            <li>방문 전: 촬영 목적, 희망 일정, 인원 규모 공유</li>
+            <li>현장 미팅: LED 볼륨/촬영 동선/기술 세팅 브리핑</li>
+            <li>온라인 미팅: 레퍼런스/예산/스케줄 1차 협의</li>
+          </ul>
+        </article>
+        <article class="contact__card">
+          <h3>운용 사무실 정보</h3>
+          <p>KOCCA 스튜디오큐브 버추얼 프로덕션팀이 운영하며, 한국콘텐츠진흥원이 관리합니다.</p>
+          <ul class="contact__list">
+            <li>주소: 대전광역시 유성구 대덕대로 480</li>
+            <li>소속: 한국콘텐츠진흥원(KOCCA) 스튜디오큐브</li>
+            <li>Tel: 042-719-6104</li>
+            <li>Email: virtual@kocca.kr</li>
+            <li>Web: www.kocca.kr</li>
+          </ul>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Full Footer -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__row">
+      <div class="footer__logo">STUDIO <b>V</b>
+        <span style="font-size:10px;color:var(--text-40);font-family:'JetBrains Mono',monospace;font-weight:400;margin-left:10px;">by 스튜디오큐브</span>
+      </div>
+      <p class="footer__copy">&copy; 2025 KOCCA StudioCube. All rights reserved.</p>
+      <ul class="footer__nav">
+        <li><a href="./index.html">STUDIO</a></li>
+        <li><a href="./ledwall.html">LED WALL SPACE</a></li>
+        <li><a href="./portfolio.html">PORTFOLIO</a></li>
+        <li><a href="./contact.html">CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="./assets/main.js"></script>
+<script>
+'use strict';
+(function(){var t=document.getElementById('mqTrack');if(t)t.parentElement.appendChild(t.cloneNode(true));})();
+</script>
+</body>
+</html>

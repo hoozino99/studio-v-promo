@@ -1,0 +1,29 @@
+# 미사용 대용량 원본 이미지 (23~21MB짜리 hero 원본들)
+assets/hero.jpg
+assets/hero-2.jpg
+assets/hero-alt-overview3.jpg
+assets/hero-clean-1.jpg
+assets/hero-clean-2.jpg
+assets/hero-main.jpg
+assets/hero-main-05.png
+assets/hero-main-06.png
+assets/gallery-3.jpg
+
+# 미사용 영상 (showreel-web.mp4 만 사용)
+assets/video/making-film-web.mp4
+assets/video/short1-web.mp4
+assets/video/short2-web.mp4
+assets/video/short3-web.mp4
+assets/video/hls/
+
+# 3D 모델 (웹 배포 불필요)
+assets/models/
+
+# DXF 파일
+DXF/
+
+# macOS
+.DS_Store
+
+# MEMORY.md (로컬 전용)
+MEMORY.md

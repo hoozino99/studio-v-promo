@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LED Wall Space — Studio V | 스튜디오큐브</title>
+  <meta name="description" content="Studio V LED Wall Space — J형 커브드 LED 월 3D 인터랙티브 뷰어. 60×8m / 21K×3K / 2.6mm Pixel Pitch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+  <style>
+    html,body{margin:0;padding:0;overflow-x:hidden}
+    .lw-page{position:relative;width:100%;background:#070b12;padding-top:72px}
+    /* ── Loading ─────────────────────────────────────── */
+    #lwLoading{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#070b12;transition:opacity .7s ease}
+    #lwLoading.out{opacity:0;pointer-events:none}
+    .lw-load-logo{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.8vw,48px);font-weight:700;letter-spacing:-.04em;color:#fff;margin-bottom:28px}
+    .lw-load-logo b{color:#5ce0ff}
+    .lw-load-bar-wrap{width:240px;height:2px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:14px}
+    .lw-load-bar{height:100%;width:0%;background:linear-gradient(90deg,#5ce0ff,#00a2c8);border-radius:99px;transition:width .22s ease}
+    .lw-load-txt{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.38);letter-spacing:.12em;text-transform:uppercase}
+    /* ── Layout ──────────────────────────────────────── */
+    .lw-layout{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-areas:"side viewer";height:calc(100vh - 72px)}
+    .lw-sidebar{grid-area:side;display:flex;flex-direction:column;gap:18px;padding:28px 24px;overflow-y:auto;border-right:1px solid rgba(255,255,255,.07);background:rgba(5,8,16,.9)}
+    .lw-sidebar .eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px}
+    .lw-sidebar h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,2.8vw,44px);font-weight:700;line-height:.9;letter-spacing:-.04em;color:#fff;margin:0}
+    .lw-sidebar h1 em{color:#5ce0ff;font-style:normal}
+    .lw-desc{font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.48);margin:0}
+    /* Spec list */
+    .lw-specs{list-style:none;padding:0;margin:0}
+    .lw-spec{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:11.5px;gap:8px}
+    .lw-spec dt{font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,.3);letter-spacing:.06em;text-transform:uppercase;flex-shrink:0}
+    .lw-spec dd{color:#e8f8ff;font-weight:600;text-align:right;line-height:1.4}
+    .lw-spec dd small{display:block;font-weight:400;font-size:10px;color:rgba(255,255,255,.35);text-align:right}
+    /* Controls */
+    .lw-ctrls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .lw-ctrl{padding:7px 10px;border:1px solid rgba(255,255,255,.08);border-radius:8px;font-size:11px;font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,.35);line-height:1.5}
+    .lw-ctrl b{display:block;font-size:9.5px;color:rgba(92,224,255,.65);margin-bottom:2px}
+    /* Canvas wrap */
+    .lw-canvas-wrap{grid-area:viewer;position:relative;overflow:hidden;background:#070b12;min-width:0}
+    #lwCanvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+    /* HUD */
+    .lw-hud{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;gap:6px;z-index:20;pointer-events:none}
+    .lw-chip{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid rgba(92,224,255,.2);background:rgba(5,8,16,.75);color:rgba(92,224,255,.7);white-space:nowrap}
+    .lw-chip--hot{border-color:rgba(92,224,255,.5);color:#5ce0ff}
+    /* Status bar */
+    #lwStatus{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;color:rgba(255,255,255,.3);background:rgba(5,8,16,.65);padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.07);z-index:20;white-space:nowrap;transition:opacity .4s}
+    #lwStatus.hide{opacity:0}
+    /* Auto rotate btn */
+    #rotBtn{position:absolute;bottom:14px;right:14px;z-index:20;background:rgba(5,8,16,.75);border:1px solid rgba(92,224,255,.28);color:rgba(92,224,255,.8);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;padding:7px 13px;border-radius:8px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+    #rotBtn:hover,#rotBtn.on{border-color:#5ce0ff;color:#5ce0ff;background:rgba(92,224,255,.08)}
+    /* Full-viewport app — no page scroll */
+    html, body { overflow: hidden !important; height: 100%; }
+    #lwCanvas { touch-action: none; }
+    /* Responsive */
+    @media(max-width:900px){
+      .lw-layout{grid-template-columns:1fr;grid-template-areas:"viewer" "side";height:auto}
+      .lw-canvas-wrap{height:70vh;min-height:430px}
+      .lw-sidebar{max-height:none;padding:20px 18px;border-right:0;border-top:1px solid rgba(255,255,255,.07)}
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-grad" aria-hidden="true"></div>
+<div class="c-ring" id="cRing"></div>
+<div class="c-dot"  id="cDot"></div>
+
+<!-- Loading -->
+<div id="lwLoading">
+  <div class="lw-load-logo">STUDIO <b>V</b></div>
+  <div class="lw-load-bar-wrap"><div class="lw-load-bar" id="lwBar"></div></div>
+  <div class="lw-load-txt" id="lwTxt">INITIALIZING 3D VIEWER</div>
+</div>
+
+<!-- Nav -->
+<div class="nav__mob" id="navMob">
+  <a href="./index.html">STUDIO</a>
+  <a href="./ledwall.html">LED WALL SPACE</a>
+  <a href="./portfolio.html">PORTFOLIO</a>
+  <a href="./contact.html">CONTACT</a>
+</div>
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav__row">
+      <a href="./index.html" class="nav__logo">STUDIO <b>V</b></a>
+      <nav>
+        <ul class="nav__links">
+          <li><a href="./index.html">STUDIO</a></li>
+          <li><a href="./ledwall.html" class="is-active">LED WALL SPACE</a></li>
+          <li><a href="./portfolio.html">PORTFOLIO</a></li>
+          <li><a href="./contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <div class="nav__right">
+        <a href="./contact.html" class="btn btn--ghost">문의하기</a>
+        <button class="nav__ham" id="navHam" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="lw-page">
+  <div class="lw-layout">
+    <!-- Sidebar -->
+    <aside class="lw-sidebar">
+      <div>
+        <div class="eyebrow">Studio V — LED Wall Space</div>
+        <h1>J-FORM<br><em>LED</em><br>VOLUME</h1>
+      </div>
+      <p class="lw-desc">실제 스튜디오 사이즈와 동일한 60m × 8m LED Wall 과 천장 LED 를 재구성하였습니다.</p>
+      <dl class="lw-specs">
+        <div class="lw-spec"><dt>Main LED</dt><dd>60 × 8m<small>Wall Size</small></dd></div>
+        <div class="lw-spec"><dt>Resolution</dt><dd>21K × 3K<small>초고해상도</small></dd></div>
+        <div class="lw-spec"><dt>Pixel Pitch</dt><dd>2.6mm<small>VP 최적화</small></dd></div>
+        <div class="lw-spec"><dt>Ceiling LED</dt><dd>21 × 15m<small>5m + 10m + 5m</small></dd></div>
+        <div class="lw-spec"><dt>Color</dt><dd>REC.709 / 2020<small>DCI-P3 광색역</small></dd></div>
+        <div class="lw-spec"><dt>Brightness</dt><dd>300~1,600nits</dd></div>
+        <div class="lw-spec"><dt>Studio</dt><dd>667평 / 2,204㎡<small>34.5 × 63.9m / H16m</small></dd></div>
+      </dl>
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">Controls</div>
+        <div class="lw-ctrls">
+          <div class="lw-ctrl"><b>Left drag</b>Orbit</div>
+          <div class="lw-ctrl"><b>Right drag</b>Pan</div>
+          <div class="lw-ctrl"><b>Scroll</b>Zoom</div>
+          <div class="lw-ctrl"><b>Button</b>Auto rotate</div>
+        </div>
+      </div>
+      <a href="./contact.html" class="btn btn--ghost" style="margin-top:auto;text-align:center">촬영 문의하기 →</a>
+    </aside>
+
+    <!-- 3D Canvas -->
+    <section class="lw-canvas-wrap" id="lwWrap" data-lenis-prevent>
+      <div class="lw-hud">
+        <span class="lw-chip lw-chip--hot">667평 / 2,204㎡</span>
+        <span class="lw-chip">60×8m Main LED</span>
+        <span class="lw-chip">Pixera + Unreal</span>
+        <span class="lw-chip">Interactive 3D</span>
+      </div>
+      <canvas id="lwCanvas"></canvas>
+      <div id="lwStatus">DRAWING-BASED LED FOOTPRINT — 667평 STUDIO SCALE</div>
+      <button id="rotBtn">⟳ AUTO ROTATE</button>
+    </section>
+  </div>
+</main>
+
+<footer class="footer footer--mini">
+  <div class="container">
+    <div class="footer__row">
+      <div class="footer__logo">STUDIO <b>V</b><span style="font-size:10px;color:var(--text-40);font-family:'JetBrains Mono',monospace;font-weight:400;margin-left:10px;">by 스튜디오큐브</span></div>
+      <p class="footer__copy">&copy; 2025 KOCCA StudioCube.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="./assets/main.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ──────────── DOM ──────────── */
+const wrap     = document.getElementById('lwWrap');
+const canvas   = document.getElementById('lwCanvas');
+const loadEl   = document.getElementById('lwLoading');
+const barEl    = document.getElementById('lwBar');
+const txtEl    = document.getElementById('lwTxt');
+const statusEl = document.getElementById('lwStatus');
+const rotBtn   = document.getElementById('rotBtn');
+
+/* ──────────── Renderer ──────────── */
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping      = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+/* ──────────── Camera ──────────── */
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 5000);
+camera.position.set(0, 10, 50);
+
+/* ──────────── Canvas resize (key fix) ──────────── */
+function resize() {
+  const W = wrap.offsetWidth  || window.innerWidth;
+  const H = wrap.offsetHeight || window.innerHeight - 72;
+  if (!W || !H) return;
+  renderer.setSize(W, H);          // sets canvas size + CSS
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+}
+resize();
+window.addEventListener('resize', resize);
+if (window.ResizeObserver) { new ResizeObserver(resize).observe(wrap); }
+// Prevent page scroll — this is a full-screen 3D app page
+document.documentElement.style.overflow = 'hidden';
+document.body.style.overflow = 'hidden';
+// Kill Lenis smooth-scroll if main.js initialised it
+['__lenis', 'lenis'].forEach(k => {
+  if (window[k]) { try { window[k].destroy(); } catch(e){} window[k] = null; }
+});
+// Capture wheel on canvas wrap (belt-and-suspenders)
+wrap.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+wrap.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+
+/* ──────────── Scene ──────────── */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05080f);
+scene.fog = new THREE.FogExp2(0x05080f, 0.006);
+
+/* ──────────── Lights ──────────── */
+scene.add(new THREE.AmbientLight(0x5080a8, 9.0));           // studio-bright ambient
+const hemi = new THREE.HemisphereLight(0xc8e8ff, 0x1a2e44, 3.0);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xeef8ff, 3.2);
+key.position.set(20, 40, 30);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xc0e0ff, 2.0);
+fill.position.set(-30, 20, -20);
+scene.add(fill);
+const ptA = new THREE.PointLight(0xa8ecff, 6.0, 160); ptA.position.set(0, 14, -10);  scene.add(ptA);
+const ptB = new THREE.PointLight(0xb0d8ff, 4.5, 140); ptB.position.set(-12, 10, 0);  scene.add(ptB);
+const ptC = new THREE.PointLight(0xb0d8ff, 4.5, 140); ptC.position.set( 12, 10, 0);  scene.add(ptC);
+const roomWash = new THREE.PointLight(0xf0faff, 6.0, 180); roomWash.position.set(0, 14, 0); scene.add(roomWash);
+const floorWash = new THREE.PointLight(0xc0d8ff, 4.0, 150); floorWash.position.set(0, 3, 8); scene.add(floorWash);
+
+/* ──────────── Controls ──────────── */
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping    = true;
+controls.dampingFactor    = 0.06;
+controls.autoRotate       = false;
+controls.autoRotateSpeed  = 0.4;
+controls.maxDistance      = 300;
+controls.minDistance      = 5;
+controls.target.set(0, 5, 0);
+controls.update();
+
+rotBtn.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  rotBtn.classList.toggle('on', controls.autoRotate);
+});
+
+/* ──────────── Materials and helper textures ──────────── */
+function makeGridTexture(size, cells, lineColor, baseColor, alpha) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = baseColor;
+  ctx.fillRect(0, 0, size, size);
+  ctx.strokeStyle = lineColor.replace('ALPHA', alpha);
+  ctx.lineWidth = 1;
+  const step = size / cells;
+  for (let i = 0; i <= cells; i++) {
+    const p = Math.round(i * step) + 0.5;
+    ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, size); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(size, p); ctx.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+
+const ledTex = makeGridTexture(512, 32, 'rgba(70,220,255,ALPHA)', '#020b12', 0.45);
+ledTex.repeat.set(18, 3.5);
+const ceilingTex = makeGridTexture(512, 24, 'rgba(95,225,255,ALPHA)', '#020b12', 0.35);
+ceilingTex.repeat.set(8, 5);
+const floorTex = makeGridTexture(512, 16, 'rgba(80,150,190,ALPHA)', '#040810', 0.18);
+floorTex.repeat.set(5, 9);
+
+function makeLEDMaterial(texture, intensity) {
+  return new THREE.MeshStandardMaterial({
+    map: texture,
+    emissiveMap: texture,
+    color: 0x03111a,
+    emissive: new THREE.Color(0x00bfe6),
+    emissiveIntensity: intensity,
+    metalness: 0.05,
+    roughness: 0.7,
+    side: THREE.DoubleSide,
+  });
+}
+
+const mainLedMat = makeLEDMaterial(ledTex, 0.78);
+const ceilingMat = makeLEDMaterial(ceilingTex, 0.52);
+const ceilingTileMat = makeLEDMaterial(ceilingTex, 1.05);
+ceilingTileMat.color.setHex(0x073246);
+ceilingTileMat.transparent = true;
+ceilingTileMat.opacity = 0.92;
+const dimLineMat = new THREE.LineBasicMaterial({ color: 0x5ce0ff, transparent: true, opacity: 0.52 });
+
+/* ──────────── Studio scale environment: 34.5 × 63.9 × 16m ──────────── */
+const STUDIO = { w: 34.5, l: 63.9, h: 16 };
+const studioGroup = new THREE.Group();
+scene.add(studioGroup);
+
+const floorMat = new THREE.MeshStandardMaterial({
+  map: floorTex,
+  color: 0x07101a,
+  metalness: 0.02,
+  roughness: 0.88,
+  transparent: true,
+  opacity: 0.92,
+});
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(STUDIO.w, STUDIO.l), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = 0;
+studioGroup.add(floor);
+
+const roomBox = new THREE.LineSegments(
+  new THREE.EdgesGeometry(new THREE.BoxGeometry(STUDIO.w, STUDIO.h, STUDIO.l)),
+  new THREE.LineBasicMaterial({ color: 0x2e8caf, transparent: true, opacity: 0.26 })
+);
+roomBox.position.y = STUDIO.h / 2;
+studioGroup.add(roomBox);
+
+const wallMat = new THREE.MeshStandardMaterial({
+  color: 0x06111b,
+  emissive: new THREE.Color(0x061827),
+  emissiveIntensity: 0.2,
+  roughness: 0.95,
+  transparent: true,
+  opacity: 0.23,
+  side: THREE.DoubleSide,
+});
+function addWall(width, height, pos, rotY) {
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(width, height), wallMat.clone());
+  wall.position.set(pos.x, height / 2, pos.z);
+  wall.rotation.y = rotY || 0;
+  studioGroup.add(wall);
+}
+addWall(STUDIO.w, STUDIO.h, { x: 0, z: -STUDIO.l / 2 }, 0);
+addWall(STUDIO.w, STUDIO.h, { x: 0, z:  STUDIO.l / 2 }, Math.PI);
+addWall(STUDIO.l, STUDIO.h, { x: -STUDIO.w / 2, z: 0 }, Math.PI / 2);
+addWall(STUDIO.l, STUDIO.h, { x:  STUDIO.w / 2, z: 0 }, -Math.PI / 2);
+
+// stage rectangle removed — floor grid covers the area uniformly
+
+const stripMat = new THREE.MeshBasicMaterial({ color: 0x5ce0ff, transparent: true, opacity: 0.26 });
+[-11.5, 0, 11.5].forEach(x => {
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, STUDIO.l * 0.86), stripMat);
+  strip.position.set(x, STUDIO.h - 0.2, 0);
+  studioGroup.add(strip);
+});
+const softBoxMat = new THREE.MeshBasicMaterial({ color: 0xd9f7ff, transparent: true, opacity: 0.18, side: THREE.DoubleSide });
+[-18, 14].forEach(z => {
+  const softBox = new THREE.Mesh(new THREE.PlaneGeometry(18, 2.2), softBoxMat.clone());
+  softBox.rotation.x = -Math.PI / 2;
+  softBox.position.set(0, STUDIO.h - 0.55, z);
+  studioGroup.add(softBox);
+});
+
+/* ──────────── Drawing-based LED volume ──────────── */
+// Layout per floor plan:
+//  Arc spans X axis along back wall (diameter ~23m).
+//  Flat 20m leg runs forward (+Z) from arc LEFT end.
+//  Side 3.5m leg runs forward (+Z) from arc RIGHT end.
+const LED = {
+  h: 8,
+  flat: 20,
+  curved: 36.5,
+  side: 3.5,
+};
+LED.radius = LED.curved / Math.PI;                     // ≈ 11.62m
+LED.arcCenterX = 0;                                    // centered in studio width
+LED.arcCenterZ = -(STUDIO.l / 2 - LED.radius);         // back wall - radius ≈ -20.33
+const ledGroup = new THREE.Group();
+scene.add(ledGroup);
+// No mirror needed – geometry built correctly
+
+function buildDrawingMainPath() {
+  const pts = [];
+  const cx = LED.arcCenterX;
+  const cz = LED.arcCenterZ;
+  const r  = LED.radius;
+
+  // 1. Flat section (20m): from shooting-floor end toward arc LEFT end
+  //    runs along x = cx - r, from z = cz+flat down to z = cz
+  const flatSteps = 40;
+  for (let i = 0; i <= flatSteps; i++) {
+    const t = i / flatSteps;
+    pts.push(new THREE.Vector3(cx - r, 0, cz + LED.flat * (1 - t)));
+  }
+
+  // 2. Arc: left end (cx-r, cz) → back peak (cx, cz-r) → right end (cx+r, cz)
+  //    angle goes from π to 2π (sweeps through back, i.e. -z direction)
+  const arcSteps = 72;
+  for (let i = 1; i <= arcSteps; i++) {
+    const a = Math.PI + Math.PI * (i / arcSteps);
+    pts.push(new THREE.Vector3(
+      cx + Math.cos(a) * r,
+      0,
+      cz + Math.sin(a) * r
+    ));
+  }
+
+  // 3. Side section (3.5m): from arc RIGHT end forward into studio
+  const sideSteps = 8;
+  for (let i = 1; i <= sideSteps; i++) {
+    const t = i / sideSteps;
+    pts.push(new THREE.Vector3(cx + r, 0, cz + LED.side * t));
+  }
+
+  return pts;
+}
+
+function buildRibbonGeometry(path, height) {
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+  const cumulative = [0];
+  for (let i = 1; i < path.length; i++) cumulative[i] = cumulative[i - 1] + path[i].distanceTo(path[i - 1]);
+  const total = cumulative[cumulative.length - 1];
+  for (let i = 0; i < path.length; i++) {
+    const p = path[i];
+    const u = cumulative[i] / total;
+    positions.push(p.x, 0, p.z, p.x, height, p.z);
+    uvs.push(u, 0, u, 1);
+  }
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+    indices.push(a, c, b, b, c, d);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  geo.userData.pathLength = total;
+  return geo;
+}
+
+const jPath = buildDrawingMainPath();
+const jWallGeo = buildRibbonGeometry(jPath, LED.h);
+const jWall = new THREE.Mesh(jWallGeo, mainLedMat);
+ledGroup.add(jWall);
+
+const wallEdge = new THREE.LineSegments(
+  new THREE.EdgesGeometry(jWallGeo),
+  new THREE.LineBasicMaterial({ color: 0x5ce0ff, transparent: true, opacity: 0.32 })
+);
+ledGroup.add(wallEdge);
+
+function pointAtPathDistance(path, dist) {
+  let walked = 0;
+  for (let i = 1; i < path.length; i++) {
+    const a = path[i - 1], b = path[i];
+    const seg = a.distanceTo(b);
+    if (walked + seg >= dist) return a.clone().lerp(b, (dist - walked) / seg);
+    walked += seg;
+  }
+  return path[path.length - 1].clone();
+}
+const seamMat = new THREE.LineBasicMaterial({ color: 0xb6f5ff, transparent: true, opacity: 0.35 });
+const strongSeamMat = new THREE.LineBasicMaterial({ color: 0xff6e42, transparent: true, opacity: 0.64 });
+function addWallSeam(distance, mat) {
+  const p = pointAtPathDistance(jPath, distance);
+  const seamGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p.x, 0.02, p.z), new THREE.Vector3(p.x, LED.h, p.z)]);
+  ledGroup.add(new THREE.Line(seamGeo, mat || seamMat));
+}
+for (let i = 1; i < 12; i++) {
+  addWallSeam((jWallGeo.userData.pathLength / 12) * i, seamMat);
+}
+addWallSeam(LED.side, strongSeamMat);
+addWallSeam(LED.side + LED.curved, strongSeamMat);
+
+const CEILING = {
+  w: 21,
+  d: 15,
+  y: 12.4,
+  tile: 0.5,
+  x: LED.arcCenterX,   // centered over arc
+  z: LED.arcCenterZ,   // ≈ -20.33
+};
+// Trapezoid: WIDE end at arc back (localZ = +d/2), NARROW end at open floor (localZ = -d/2)
+// i.e. cut grows as we go toward +d/2 (the arc / back side)
+function ceilingCutAt(localZ) {
+  const depth = CEILING.d / 2 - localZ;  // 0 at front opening, 15 at arc back
+  const profile = [
+    [0, 0], [7.5, 0], [9.5, 1.0], [11.0, 2.0], [12.0, 3.0],
+    [12.5, 3.5], [14.0, 4.0], [14.5, 4.5], [15.0, 5.0]
+  ];
+  for (let i = 1; i < profile.length; i++) {
+    const [z0, c0] = profile[i - 1];
+    const [z1, c1] = profile[i];
+    if (depth <= z1) {
+      const t = (depth - z0) / (z1 - z0);
+      return THREE.MathUtils.lerp(c0, c1, THREE.MathUtils.clamp(t, 0, 1));
+    }
+  }
+  return 5;
+}
+
+function buildCeilingTiles() {
+  const tile = CEILING.tile;
+  const cols = Math.round(CEILING.w / tile);
+  const rows = Math.round(CEILING.d / tile);
+  const tileGeo = new THREE.BoxGeometry(tile * 0.88, 0.1, tile * 0.88);
+  const mesh = new THREE.InstancedMesh(tileGeo, ceilingTileMat, cols * rows);
+  const dummy = new THREE.Object3D();
+  let count = 0;
+
+  for (let row = 0; row < rows; row++) {
+    const localZ = -CEILING.d / 2 + tile * (row + 0.5);
+    const cut = ceilingCutAt(localZ);
+    for (let col = 0; col < cols; col++) {
+      const localX = -CEILING.w / 2 + tile * (col + 0.5);
+      const xFromLeft = localX + CEILING.w / 2;
+      const inPartGap = (xFromLeft > 5 && xFromLeft < 5.5) || (xFromLeft > 15.5 && xFromLeft < 16);
+      if (inPartGap || xFromLeft < cut || xFromLeft > CEILING.w - cut) continue;
+      dummy.position.set(CEILING.x + localX, CEILING.y, CEILING.z + localZ);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(count++, dummy.matrix);
+    }
+  }
+  mesh.count = count;
+  mesh.instanceMatrix.needsUpdate = true;
+  return mesh;
+}
+
+const ceilingTiles = buildCeilingTiles();
+ledGroup.add(ceilingTiles);
+
+function buildCeilingOutline() {
+  const points = [];
+  const steps = Math.round(CEILING.d / CEILING.tile);
+  for (let i = 0; i <= steps; i++) {
+    const z = -CEILING.d / 2 + (CEILING.d * i) / steps;
+    points.push(new THREE.Vector3(CEILING.x - CEILING.w / 2 + ceilingCutAt(z), CEILING.y + 0.08, CEILING.z + z));
+  }
+  for (let i = steps; i >= 0; i--) {
+    const z = -CEILING.d / 2 + (CEILING.d * i) / steps;
+    points.push(new THREE.Vector3(CEILING.x + CEILING.w / 2 - ceilingCutAt(z), CEILING.y + 0.08, CEILING.z + z));
+  }
+  points.push(points[0].clone());
+  return points;
+}
+
+const ceilingFrame = new THREE.Line(
+  new THREE.BufferGeometry().setFromPoints(buildCeilingOutline()),
+  new THREE.LineBasicMaterial({ color: 0x5ce0ff, transparent: true, opacity: 0.72 })
+);
+ledGroup.add(ceilingFrame);
+
+function addCeilingPartGuide(x, width) {
+  const left = x - width / 2;
+  const right = x + width / 2;
+  const points = [
+    new THREE.Vector3(left, CEILING.y + 0.18, CEILING.z - CEILING.d / 2),
+    new THREE.Vector3(right, CEILING.y + 0.18, CEILING.z - CEILING.d / 2),
+    new THREE.Vector3(right, CEILING.y + 0.18, CEILING.z + CEILING.d / 2),
+    new THREE.Vector3(left, CEILING.y + 0.18, CEILING.z + CEILING.d / 2),
+    new THREE.Vector3(left, CEILING.y + 0.18, CEILING.z - CEILING.d / 2),
+  ];
+  ledGroup.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({ color: 0xff53ff, transparent: true, opacity: 0.34 })
+  ));
+}
+addCeilingPartGuide(CEILING.x - 8, 5);
+addCeilingPartGuide(CEILING.x, 10);
+addCeilingPartGuide(CEILING.x + 8, 5);
+
+const hoistMat = new THREE.MeshBasicMaterial({ color: 0x27ff65, transparent: true, opacity: 0.94 });
+[-7.2, -3.1, 0, 3.1, 7.2].forEach(x => {
+  [-5.7, -0.2, 5.0].forEach(z => {
+    const dot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.04, 24), hoistMat);
+    dot.rotation.x = Math.PI / 2;
+    dot.position.set(CEILING.x + x, CEILING.y + 0.25, CEILING.z + z);
+    ledGroup.add(dot);
+  });
+});
+
+const trussMat = new THREE.MeshBasicMaterial({ color: 0xff53ff, transparent: true, opacity: 0.48 });
+for (let x = -7.5; x <= 7.5; x += 2.5) {
+  const truss = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, CEILING.d * 0.86), trussMat);
+  truss.position.set(CEILING.x + x, CEILING.y + 0.14, CEILING.z - 0.2);
+  ledGroup.add(truss);
+}
+[-5.25, 5.25].forEach(gapX => {
+  const gapLine = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.12, CEILING.d * 0.82), stripMat.clone());
+  gapLine.position.set(CEILING.x + gapX, CEILING.y + 0.2, CEILING.z - 0.25);
+  ledGroup.add(gapLine);
+});
+
+function makeTextSprite(text, scale) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.font = '600 44px Space Grotesk, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(92,224,255,.92)';
+  ctx.fillText(text, c.width / 2, c.height / 2);
+  const tex = new THREE.CanvasTexture(c);
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+  const sp = new THREE.Sprite(mat);
+  sp.scale.set(scale * 4, scale, 1);
+  return sp;
+}
+
+function addScalePerson() {
+  // Place person close to arc center, slightly in front (inside curve)
+  const base = new THREE.Vector3(LED.arcCenterX - 2, 0, LED.arcCenterZ + 5);
+
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xeef2f8, roughness: 0.55, metalness: 0.04 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x1a2535, roughness: 0.72 });
+  const skinMat = new THREE.MeshStandardMaterial({ color: 0xd4a77a, roughness: 0.62 });
+
+  const person = new THREE.Group();
+  // feet
+  const feet = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.175, 0.88, 20), darkMat);
+  feet.position.y = 0.44;
+  person.add(feet);
+  // torso
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.32, 0.60, 24), bodyMat);
+  torso.position.y = 1.14;
+  person.add(torso);
+  // neck
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.14, 16), skinMat);
+  neck.position.y = 1.51;
+  person.add(neck);
+  // head
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 18), skinMat);
+  head.position.y = 1.73;
+  person.add(head);
+  // arms
+  const armGeo = new THREE.CylinderGeometry(0.052, 0.058, 0.68, 12);
+  [-0.32, 0.32].forEach((x, i) => {
+    const arm = new THREE.Mesh(armGeo, bodyMat);
+    arm.position.set(x, 1.10, 0);
+    arm.rotation.z = i === 0 ? 0.10 : -0.10;
+    person.add(arm);
+  });
+
+  person.position.set(base.x, 0, base.z);
+  // face the arc
+  person.rotation.y = Math.atan2(LED.arcCenterX - base.x, LED.arcCenterZ - base.z);
+  scene.add(person);
+
+  // floor ring
+  const beacon = new THREE.Mesh(
+    new THREE.RingGeometry(0.50, 0.66, 48),
+    new THREE.MeshBasicMaterial({ color: 0xffcc55, transparent: true, opacity: 0.80, side: THREE.DoubleSide })
+  );
+  beacon.rotation.x = -Math.PI / 2;
+  beacon.position.set(base.x, 0.02, base.z);
+  scene.add(beacon);
+
+  // height ruler (1.8m tall, accurate to scene scale)
+  const rulerMat = new THREE.LineBasicMaterial({ color: 0xffcc55, transparent: true, opacity: 0.95 });
+  scene.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(base.x + 0.70, 0, base.z),
+      new THREE.Vector3(base.x + 0.70, 1.8, base.z)
+    ]), rulerMat
+  ));
+
+  const personLabel = makeTextSprite('1.8m', 0.72);
+  personLabel.position.set(base.x + 1.55, 1.35, base.z);
+  scene.add(personLabel);
+
+  /* ── Cinema C-stand (floor combo stand) beside person ── */
+  const standMat  = new THREE.MeshStandardMaterial({ color: 0x2a2e38, roughness: 0.55, metalness: 0.72 });
+  const houseMat  = new THREE.MeshStandardMaterial({ color: 0x18191f, roughness: 0.48, metalness: 0.82 });
+  const lensMat   = new THREE.MeshStandardMaterial({ color: 0xe8f0ff, emissive: new THREE.Color(0xffe890), emissiveIntensity: 2.2, roughness: 0.08, metalness: 0.3 });
+  const rubberLeg = new THREE.MeshStandardMaterial({ color: 0x0c0c0c, roughness: 0.95 });
+
+  // C-stand base: left + slightly behind person
+  const csx = base.x - 2.8, csz = base.z + 1.5, csh = 2.85;
+
+  // Unit direction from stand toward person (XZ plane)
+  const toPx = base.x - csx, toPz = base.z - csz;
+  const toPLen = Math.sqrt(toPx * toPx + toPz * toPz);
+  const ndx = toPx / toPLen, ndz = toPz / toPLen;
+
+  // Light fixture world position (boom tip)
+  const boomLen = 1.2;
+  const lx = csx + ndx * boomLen, ly = csh - 0.08, lz = csz + ndz * boomLen;
+  const targetVec = new THREE.Vector3(base.x, 1.68, base.z);
+
+  // Tripod base — 3 legs radiating from center
+  for (let li = 0; li < 3; li++) {
+    const la = li * Math.PI * 2 / 3;
+    const legLen = 0.70;
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(legLen, 0.045, 0.045), standMat);
+    leg.position.set(csx + Math.cos(la) * legLen * 0.5, 0.022, csz + Math.sin(la) * legLen * 0.5);
+    leg.rotation.y = -la;
+    scene.add(leg);
+    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.046, 8, 6), rubberLeg);
+    foot.position.set(csx + Math.cos(la) * legLen, 0.046, csz + Math.sin(la) * legLen);
+    scene.add(foot);
+  }
+
+  // Vertical column
+  const column = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.040, csh, 12), standMat);
+  column.position.set(csx, csh / 2, csz);
+  scene.add(column);
+
+  // Grip knuckle at column top
+  const grip = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.10, 0.10), standMat);
+  grip.position.set(csx, csh + 0.02, csz);
+  scene.add(grip);
+
+  // Boom arm cylinder from column top toward light tip
+  const boomMidPt = new THREE.Vector3((csx + lx) / 2, csh, (csz + lz) / 2);
+  const boomMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, boomLen, 10), standMat);
+  boomMesh.position.copy(boomMidPt);
+  // Rotate cylinder Y-axis to point along boom direction
+  boomMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(ndx, 0, ndz));
+  scene.add(boomMesh);
+
+  // Counterweight on opposite end of boom
+  const cwMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.22, 10), standMat);
+  cwMesh.position.set(csx - ndx * 0.35, csh - 0.04, csz - ndz * 0.35);
+  scene.add(cwMesh);
+
+  // ── Cinema light fixture at boom tip ──
+  // lookAt() aligns local -Z toward targetVec (person face)
+  const lightFix = new THREE.Group();
+  lightFix.position.set(lx, ly, lz);
+  lightFix.lookAt(targetVec);
+  scene.add(lightFix);
+
+  // Housing body: CylinderGeometry axis along Z (after rotation.x = π/2)
+  const lBody = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.52, 20), houseMat);
+  lBody.rotation.x = Math.PI / 2;
+  lightFix.add(lBody);
+  // Lens at local -Z (faces person)
+  const lLens = new THREE.Mesh(new THREE.CircleGeometry(0.22, 32), lensMat);
+  lLens.rotation.y = Math.PI;
+  lLens.position.z = -0.27;
+  lightFix.add(lLens);
+  // Reflector rim
+  const lRim = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.024, 10, 36), standMat);
+  lRim.position.z = -0.27;
+  lightFix.add(lRim);
+  // Barn doors (top / bottom, open toward person)
+  [[-0.30], [0.30]].forEach(([off]) => {
+    const flap = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.58, 0.30), standMat);
+    flap.position.set(off, 0, -0.44);
+    flap.rotation.y = off < 0 ? 0.30 : -0.30;
+    lightFix.add(flap);
+  });
+
+  // SpotLight from boom tip, aimed at person face
+  const spot = new THREE.SpotLight(0xfff5cc, 16, 12, Math.PI / 9, 0.38, 1.6);
+  spot.position.set(lx, ly, lz);
+  spot.target.position.copy(targetVec);
+  scene.add(spot);
+  scene.add(spot.target);
+
+  // Beam cone (visual)
+  const bConeLen = new THREE.Vector3(lx, ly, lz).distanceTo(targetVec);
+  const bConeRad = bConeLen * Math.tan(Math.PI / 9) * 0.82;
+  const beamCone = new THREE.Mesh(
+    new THREE.ConeGeometry(bConeRad, bConeLen, 28, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xfff8cc, transparent: true, opacity: 0.060, side: THREE.BackSide, depthWrite: false })
+  );
+  const bApexDir = new THREE.Vector3(lx - base.x, ly - 1.68, lz - base.z).normalize();
+  beamCone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), bApexDir);
+  beamCone.position.set((lx + base.x) / 2, (ly + 1.68) / 2, (lz + base.z) / 2);
+  scene.add(beamCone);
+
+  // Fill / kicker light from opposite side of person
+  const personFill = new THREE.PointLight(0xfff0d8, 5.0, 10);
+  personFill.position.set(base.x - 1.5, 1.6, base.z + 0.5);
+  scene.add(personFill);
+
+  return base;   // return for car placement
+}
+const personBase = addScalePerson();
+
+/* ──────────── Hyundai Palisade scale car (L4.99×W1.97×H1.75m) ──────────── */
+function addPalisade(bx, bz) {
+  const carX = bx + 5.5;   // right of person
+  const carZ = bz;
+  const car = new THREE.Group();
+
+  const bodyPaint = new THREE.MeshStandardMaterial({ color: 0x1a2430, roughness: 0.22, metalness: 0.85 });
+  const darkTrim  = new THREE.MeshStandardMaterial({ color: 0x0c1018, roughness: 0.55, metalness: 0.6 });
+  const chrome    = new THREE.MeshStandardMaterial({ color: 0xc8d0d8, roughness: 0.08, metalness: 0.95 });
+  const glass     = new THREE.MeshStandardMaterial({ color: 0x3a5060, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.55 });
+  const rubber    = new THREE.MeshStandardMaterial({ color: 0x0e0e0e, roughness: 0.9 });
+  const redLight  = new THREE.MeshStandardMaterial({ color: 0xff2020, emissive: new THREE.Color(0xff2020), emissiveIntensity: 1.2, roughness: 0.3 });
+  const clearLight= new THREE.MeshStandardMaterial({ color: 0xfff8e0, emissive: new THREE.Color(0xfff8e0), emissiveIntensity: 1.0, roughness: 0.2 });
+
+  const L = 4.99, W = 1.97, H = 1.75;
+
+  // — Main body lower (below beltline)
+  const lower = new THREE.Mesh(new THREE.BoxGeometry(L, 0.82, W), bodyPaint);
+  lower.position.y = 0.42;
+  car.add(lower);
+
+  // — Body upper (cabin)
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(L * 0.68, 0.62, W * 0.90), bodyPaint.clone());
+  cabin.position.set(-L * 0.06, 1.0, 0);
+  car.add(cabin);
+
+  // — Roof
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(L * 0.60, 0.10, W * 0.86), bodyPaint.clone());
+  roof.position.set(-L * 0.06, 1.32, 0);
+  car.add(roof);
+
+  // — Hood slope (front wedge)
+  const hoodGeo = new THREE.BoxGeometry(L * 0.30, 0.18, W * 0.96);
+  const hood = new THREE.Mesh(hoodGeo, bodyPaint.clone());
+  hood.position.set(L * 0.34, 0.84, 0);
+  hood.rotation.z = -0.12;
+  car.add(hood);
+
+  // — Windshield (front glass)
+  const wsGeo = new THREE.BoxGeometry(0.08, 0.60, W * 0.88);
+  const ws = new THREE.Mesh(wsGeo, glass);
+  ws.position.set(L * 0.20, 1.0, 0);
+  ws.rotation.z = -0.55;
+  car.add(ws);
+
+  // — Rear glass
+  const rwGeo = new THREE.BoxGeometry(0.08, 0.56, W * 0.85);
+  const rw = new THREE.Mesh(rwGeo, glass.clone());
+  rw.position.set(-L * 0.32, 0.98, 0);
+  rw.rotation.z = 0.52;
+  car.add(rw);
+
+  // — Side windows (x2)
+  [-1, 1].forEach(side => {
+    const sw = new THREE.Mesh(new THREE.BoxGeometry(L * 0.46, 0.38, 0.06), glass.clone());
+    sw.position.set(-L * 0.06, 0.98, side * (W / 2 + 0.03));
+    car.add(sw);
+  });
+
+  // — Underbody/sill
+  const sill = new THREE.Mesh(new THREE.BoxGeometry(L * 0.92, 0.10, W + 0.04), darkTrim);
+  sill.position.y = 0.22;
+  car.add(sill);
+
+  // — Front bumper
+  const fb = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.32, W * 0.82), darkTrim);
+  fb.position.set(L / 2 + 0.05, 0.32, 0);
+  car.add(fb);
+
+  // — Rear bumper
+  const rb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.30, W * 0.82), darkTrim);
+  rb.position.set(-L / 2 - 0.04, 0.32, 0);
+  car.add(rb);
+
+  // — Grille
+  const grille = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, W * 0.55), darkTrim);
+  grille.position.set(L / 2 + 0.14, 0.68, 0);
+  car.add(grille);
+
+  // — Chrome grille bar
+  const gBar = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, W * 0.58), chrome);
+  gBar.position.set(L / 2 + 0.14, 0.78, 0);
+  car.add(gBar);
+
+  // — Headlights (DRL strips)
+  [-1, 1].forEach(side => {
+    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.08, 0.38), clearLight.clone());
+    hl.position.set(L / 2 + 0.11, 0.88, side * 0.64);
+    car.add(hl);
+  });
+
+  // — Tail lights
+  [-1, 1].forEach(side => {
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.55), redLight.clone());
+    tl.position.set(-L / 2 - 0.08, 0.80, side * 0.56);
+    car.add(tl);
+  });
+
+  // — Roof rails
+  [-1, 1].forEach(side => {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(L * 0.52, 0.04, 0.04), chrome);
+    rail.position.set(-L * 0.06, 1.38, side * (W * 0.40));
+    car.add(rail);
+  });
+
+  // — Wheels (4)
+  const wheelGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.22, 32);
+  const wheelPos = [
+    [ L * 0.30,  0, W / 2 + 0.04],
+    [ L * 0.30,  0, -(W / 2 + 0.04)],
+    [-L * 0.30,  0, W / 2 + 0.04],
+    [-L * 0.30,  0, -(W / 2 + 0.04)],
+  ];
+  wheelPos.forEach(([wx, wy, wz]) => {
+    const tire = new THREE.Mesh(wheelGeo, rubber);
+    // rotation.x = π/2: axis → Z (car's lateral axis), so wheel rolls in car's forward (+X)
+    tire.rotation.x = Math.PI / 2;
+    tire.position.set(wx, 0.38, wz);
+    car.add(tire);
+    // hubcap disc on outer face
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.24, 20), chrome);
+    hub.rotation.x = Math.PI / 2;
+    hub.position.set(wx, 0.38, wz);
+    car.add(hub);
+  });
+
+  // — Side skirts
+  [-1, 1].forEach(side => {
+    const skirt = new THREE.Mesh(new THREE.BoxGeometry(L * 0.72, 0.08, 0.06), darkTrim);
+    skirt.position.set(0, 0.16, side * (W / 2 + 0.03));
+    car.add(skirt);
+  });
+
+  car.position.set(carX, 0, carZ);
+  // face the arc center accurately
+  car.rotation.y = Math.atan2(LED.arcCenterZ - carZ, LED.arcCenterX - carX);
+  scene.add(car);
+
+  // ── Car dimension callouts (sampled from car local corners -> world) ──
+  car.updateMatrixWorld(true);
+
+  const out = 0.38;
+  const frontRight = car.localToWorld(new THREE.Vector3(L / 2, 0,  W / 2 + out));
+  const rearRight  = car.localToWorld(new THREE.Vector3(-L / 2, 0, W / 2 + out));
+  const sideDir = car.localToWorld(new THREE.Vector3(0, 0, W / 2 + out + 1.0))
+    .sub(car.localToWorld(new THREE.Vector3(0, 0, W / 2 + out)))
+    .setY(0)
+    .normalize();
+
+  const carRulerMat = new THREE.LineBasicMaterial({
+    color: 0xffcc55,
+    transparent: true,
+    opacity: 0.95,
+  });
+
+  // Length ruler on outer right edge (rear-right -> front-right)
+  const lenA = rearRight.clone().setY(0.10);
+  const lenB = frontRight.clone().setY(0.10);
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([lenA, lenB]), carRulerMat));
+  const carLLbl = makeTextSprite('L 4.99m', 0.58);
+  carLLbl.position.copy(lenA.clone().lerp(lenB, 0.5).add(new THREE.Vector3(0, 0.46, 0)));
+  scene.add(carLLbl);
+
+  // Height ruler at front-right corner (same style as person ruler: simple line)
+  const hBase = frontRight.clone().setY(0.0);
+  const hTop = frontRight.clone().setY(H);
+  const carHeightLine = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([hBase, hTop]),
+    carRulerMat
+  );
+  scene.add(carHeightLine);
+  const carHLbl = makeTextSprite('H 1.75m', 0.58);
+  carHLbl.position.copy(frontRight.clone().add(sideDir.clone().multiplyScalar(0.55)).setY(H * 0.5));
+  scene.add(carHLbl);
+}
+addPalisade(personBase.x, personBase.z);
+
+function addDimLine(a, b, label, labelOffset) {
+  const geo = new THREE.BufferGeometry().setFromPoints([a, b]);
+  scene.add(new THREE.Line(geo, dimLineMat));
+  const mid = a.clone().lerp(b, 0.5).add(labelOffset || new THREE.Vector3());
+  const sprite = makeTextSprite(label, 1.05);
+  sprite.position.copy(mid);
+  scene.add(sprite);
+}
+addDimLine(new THREE.Vector3(-STUDIO.w / 2, 0.12, STUDIO.l / 2 + 1.2), new THREE.Vector3(STUDIO.w / 2, 0.12, STUDIO.l / 2 + 1.2), '34.5m W', new THREE.Vector3(0, 1.0, 0));
+addDimLine(new THREE.Vector3(STUDIO.w / 2 + 1.2, 0.12, -STUDIO.l / 2), new THREE.Vector3(STUDIO.w / 2 + 1.2, 0.12, STUDIO.l / 2), '63.9m L', new THREE.Vector3(0, 1.0, 0));
+addDimLine(new THREE.Vector3(-STUDIO.w / 2 - 1.0, 0, -STUDIO.l / 2), new THREE.Vector3(-STUDIO.w / 2 - 1.0, STUDIO.h, -STUDIO.l / 2), '16m H', new THREE.Vector3(0, 0, 0));
+
+camera.position.set(LED.arcCenterX, 18, LED.arcCenterZ + 38);
+controls.target.set(LED.arcCenterX, 5, LED.arcCenterZ);
+controls.minDistance = 18;
+controls.maxDistance = 105;
+controls.update();
+
+barEl.style.width = '100%';
+txtEl.textContent = 'DRAWING-BASED LED MESH READY';
+setTimeout(() => {
+  loadEl.classList.add('out');
+  setTimeout(() => { loadEl.style.display = 'none'; }, 800);
+}, 550);
+
+/* ──────────── Animation loop ──────────── */
+let tm = 0;
+function tick() {
+  requestAnimationFrame(tick);
+  tm += 0.007;
+
+  const wallPulse = 0.72 + Math.sin(tm * 2.1) * 0.08;
+  const ceilingPulse = 0.48 + Math.sin(tm * 1.7 + 0.8) * 0.06;
+  mainLedMat.emissiveIntensity = wallPulse;
+  ceilingMat.emissiveIntensity = ceilingPulse;
+  ceilingTileMat.emissiveIntensity = 0.92 + Math.sin(tm * 1.7 + 0.8) * 0.08;
+
+  ptA.intensity = 2.8 + Math.sin(tm * 3.3) * 0.35;
+  ptB.intensity = 1.8 + Math.sin(tm * 2.1 + 1) * 0.25;
+  ptC.intensity = 1.8 + Math.sin(tm * 2.6 + 2) * 0.25;
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+tick();
+</script>
+</body>
+</html>

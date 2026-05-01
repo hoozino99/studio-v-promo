@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technology &mdash; Studio V | 스튜디오큐브</title>
+  <meta name="description" content="스튜디오 V 기술 사양 &mdash; LED 볼륨, 카메라 트래킹, Pixera, Unreal Engine 실시간 렌더링.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-grad" aria-hidden="true"></div>
+<div class="c-ring" id="cRing"></div>
+<div class="c-dot"  id="cDot"></div>
+
+<nav class="p-dots" id="pDots" aria-label="섹션 이동">
+  <button class="p-dot" data-sec="tech"  title="기술"></button>
+  <button class="p-dot" data-sec="specs" title="사양"></button>
+</nav>
+
+<div class="nav__mob" id="navMob">
+  <a href="./index.html">STUDIO</a>
+  <a href="./ledwall.html">LED WALL SPACE</a>
+  <a href="./portfolio.html">PORTFOLIO</a>
+  <a href="./contact.html">CONTACT</a>
+</div>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav__row">
+      <a href="./index.html" class="nav__logo">STUDIO <b>V</b></a>
+      <nav>
+        <ul class="nav__links">
+          <li><a href="./index.html" class="is-active">STUDIO</a></li>
+          <li><a href="./ledwall.html">LED WALL SPACE</a></li>
+          <li><a href="./portfolio.html">PORTFOLIO</a></li>
+          <li><a href="./contact.html">CONTACT</a></li>
+        </ul>
+      </nav>
+      <div class="nav__right">
+        <a href="./contact.html" class="btn btn--ghost">문의하기</a>
+        <button class="nav__ham" id="navHam" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Page Header -->
+<div class="page-hero">
+  <div class="page-hero__wm">TECH</div>
+  <div class="container">
+    <span class="eyebrow">02 &mdash; Technology</span>
+    <h1 class="page-hero__h1">Virtual<br>Production</h1>
+  </div>
+</div>
+
+<!-- TECH SECTION -->
+<section class="tech page-sec" id="tech">
+  <div class="tech__scan-lines" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Real-Time<br>Virtual Production</h2>
+      <p>Pixera 미디어서버, Unreal Engine 파이프라인, 카메라 트래킹을 기반으로 LED 볼륨 촬영 환경을 운용합니다.</p>
+    </div>
+    <div class="tech__grid reveal">
+      <ul class="tech__feats">
+        <li class="tech__feat">
+          <span class="tech__feat-n">01</span>
+          <div>
+            <h3>LED VOLUME</h3>
+            <p>667평(2,204㎡) 규모 스튜디오 공간에서 LED 월 중심의 버추얼 프로덕션 환경을 구성합니다. 길이 60m×높이 8m 메인 LED 월(21K×3K 해상도)과 21×15m 천장 LED를 통해 완전한 몰입형 촬영 환경을 구현합니다.</p>
+          </div>
+        </li>
+        <li class="tech__feat">
+          <span class="tech__feat-n">02</span>
+          <div>
+            <h3>CAMERA TRACKING</h3>
+            <p>STYPE REDSPY 카메라 트래킹으로 실시간 시점 매핑. 카메라 움직임에 완벽히 동기화된 가상 환경을 제공합니다.</p>
+          </div>
+        </li>
+        <li class="tech__feat">
+          <span class="tech__feat-n">03</span>
+          <div>
+            <h3>PIXERA + UNREAL PIPELINE</h3>
+            <p>Pixera 미디어서버와 Unreal Engine을 함께 운용하는 실시간 파이프라인. 프로젝트 요구에 따라 Unreal의 다양한 버전을 선택해 적용합니다.</p>
+          </div>
+        </li>
+        <li class="tech__feat">
+          <span class="tech__feat-n">04</span>
+          <div>
+            <h3>FLEXIBLE ENVIRONMENT</h3>
+            <p>프로젝트 요구에 맞춘 배경 콘텐츠와 조명 세팅을 구성해 한 공간에서 여러 촬영 콘셉트에 대응합니다.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="compare" id="cmpSlider">
+        <div class="compare__layer compare__layer--after">
+          <img src="assets/overview-2.jpg" alt="Virtual Production" loading="lazy">
+        </div>
+        <div class="compare__layer compare__layer--before" id="cmpBefore">
+          <img src="assets/overview-1.jpg" alt="Studio Stage" loading="lazy">
+        </div>
+        <div class="compare__handle" id="cmpHandle">
+          <div class="compare__btn">&#x27FA;</div>
+        </div>
+        <span class="compare__lbl compare__lbl--l">STAGE</span>
+        <span class="compare__lbl compare__lbl--r">VIRTUAL</span>
+      </div>
+    </div>
+    <dl class="tech__specs reveal">
+      <div class="sbar"><dt>Studio Scale</dt><dd>667평 (2,204㎡) / 34.5×63.9m / 층고 16m</dd></div>
+      <div class="sbar"><dt>Main LED Wall</dt><dd>60×8m / 21K×3K / Pixel Pitch 2.6mm</dd></div>
+      <div class="sbar"><dt>Ceiling LED</dt><dd>21×15m / 높이 0.5~8.6m 조절</dd></div>
+      <div class="sbar"><dt>Color &amp; Brightness</dt><dd>REC.709 / Rec.2020 / DCI-P3 / 300–1,600nits</dd></div>
+      <div class="sbar"><dt>Media Server</dt><dd>Pixera</dd></div>
+      <div class="sbar"><dt>Render Pipeline</dt><dd>Unreal Engine (Multi-Version)</dd></div>
+      <div class="sbar"><dt>Camera System</dt><dd>STYPE REDSPY</dd></div>
+      <div class="sbar"><dt>Production Mode</dt><dd>Real-time VP / ICVFX</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- SPECS SECTION -->
+<section class="specs page-sec" id="specs">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 &mdash; Specifications</span>
+      <h2>스튜디오 사양</h2>
+      <p>브로슈어 기준 핵심 공간/LED/운용 사양을 정리했습니다.</p>
+    </div>
+    <div class="specs__grid">
+      <div class="spcard reveal">
+        <div class="spcard__ico">&#x1F4E1;</div>
+        <div class="spcard__val"><b>667</b>평</div>
+        <div class="spcard__key">Studio Scale</div>
+        <p class="spcard__desc">2,204㎡(667평) / 34.5×63.9m / 층고 16m 규모의 대형 버추얼 프로덕션 스튜디오입니다.</p>
+      </div>
+      <div class="spcard reveal" style="transition-delay:.1s">
+        <div class="spcard__ico">&#x1F3AF;</div>
+        <div class="spcard__val"><b>PIXERA</b></div>
+        <div class="spcard__key">Media Server</div>
+        <p class="spcard__desc">콘텐츠 재생/동기화/쇼컨트롤을 안정적으로 다루는 Pixera 기반 운용으로 현장 대응력을 높입니다.</p>
+      </div>
+      <div class="spcard reveal" style="transition-delay:.2s">
+        <div class="spcard__ico">&#x1F4D0;</div>
+        <div class="spcard__val"><b>Unreal</b>&nbsp;UE</div>
+        <div class="spcard__key">Multi-Version Support</div>
+        <p class="spcard__desc">특정 단일 버전에 고정하지 않고 프로젝트 성격에 맞는 Unreal 버전/세팅을 선택해 파이프라인을 구성합니다.</p>
+      </div>
+      <div class="spcard reveal">
+        <div class="spcard__ico">&#x1F3AC;</div>
+        <div class="spcard__val"><b>STYPE</b></div>
+        <div class="spcard__key">Camera Tracking</div>
+        <p class="spcard__desc">STYPE REDSPY로 실시간 시점 동기화. 핸드헬드부터 크레인까지 모든 카메라 무브먼트를 지원합니다.</p>
+      </div>
+      <div class="spcard reveal" style="transition-delay:.1s">
+        <div class="spcard__ico">&#x26A1;</div>
+        <div class="spcard__val"><b>ICVFX</b></div>
+        <div class="spcard__key">Real-time Workflow</div>
+        <p class="spcard__desc">카메라 트래킹과 실시간 렌더링을 결합해 현장 모니터링 단계에서 완성도 높은 합성 결과를 즉시 확인합니다.</p>
+      </div>
+      <div class="spcard reveal" style="transition-delay:.2s">
+        <div class="spcard__ico">&#x1F30F;</div>
+        <div class="spcard__val"><b>&#x221E;</b></div>
+        <div class="spcard__key">Virtual Worlds</div>
+        <p class="spcard__desc">촬영 목적에 맞춰 배경 콘텐츠, LED 출력, 실시간 렌더링 세팅을 조합해 운용합니다.</p>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:clamp(40px,5vh,64px)">
+      <a href="./contact.html" class="btn btn--warm">촬영 문의하기</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer footer--mini">
+  <div class="container">
+    <div class="footer__row">
+      <div class="footer__logo">STUDIO <b>V</b>
+        <span style="font-size:10px;color:var(--text-40);font-family:'JetBrains Mono',monospace;font-weight:400;margin-left:10px;">by 스튜디오큐브</span>
+      </div>
+      <p class="footer__copy">&copy; 2025 KOCCA StudioCube.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="./assets/main.js"></script>
+<script>
+'use strict';
+(function(){
+  var slider=document.getElementById('cmpSlider'),before=document.getElementById('cmpBefore'),handle=document.getElementById('cmpHandle');
+  if(!slider)return;
+  var drag=false;
+  function setP(p){p=Math.max(4,Math.min(96,p));before.style.clipPath='inset(0 '+(100-p)+'% 0 0)';handle.style.left=p+'%';}
+  function fromX(x){setP(((x-slider.getBoundingClientRect().left)/slider.getBoundingClientRect().width)*100);}
+  slider.addEventListener('mousedown',function(e){drag=true;fromX(e.clientX);});
+  slider.addEventListener('touchstart',function(e){drag=true;fromX(e.touches[0].clientX);},{passive:true});
+  window.addEventListener('mousemove',function(e){if(drag)fromX(e.clientX);});
+  window.addEventListener('touchmove',function(e){if(drag)fromX(e.touches[0].clientX);},{passive:true});
+  window.addEventListener('mouseup',function(){drag=false;});
+  window.addEventListener('touchend',function(){drag=false;});
+  ScrollTrigger.create({trigger:slider,start:'top 72%',once:true,onEnter:function(){
+    var o={p:50};
+    gsap.timeline()
+      .to(o,{p:22,duration:1.1,ease:'power2.inOut',onUpdate:function(){setP(o.p);}})
+      .to(o,{p:78,duration:1.0,ease:'power2.inOut',onUpdate:function(){setP(o.p);},delay:.25})
+      .to(o,{p:50,duration:.8,ease:'power2.out',onUpdate:function(){setP(o.p);},delay:.2});
+  }});
+})();
+var SECS=['tech','specs'];
+var pDots=document.querySelectorAll('.p-dot');
+pDots.forEach(function(d,i){d.addEventListener('click',function(){var t=document.getElementById(SECS[i]);if(t)lenis.scrollTo(t,{offset:-72});});});
+SECS.forEach(function(id,i){var el=document.getElementById(id);if(!el)return;ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',onEnter:function(){pDots.forEach(function(d){d.classList.remove('on');});if(pDots[i])pDots[i].classList.add('on');},onEnterBack:function(){pDots.forEach(function(d){d.classList.remove('on');});if(pDots[i])pDots[i].classList.add('on');}});});
+if(pDots[0])pDots[0].classList.add('on');
+</script>
+</body>
+</html>
