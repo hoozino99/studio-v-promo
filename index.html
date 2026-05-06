@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css">
+  <link rel="icon" href="data:,">
 </head>
 <body>
 
@@ -51,22 +52,30 @@
   </div>
 </header>
 
-<!-- HERO — background image removed -->
 <section class="hero" id="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <img src="assets/overview-2.jpg" alt="">
+    <div class="hero__bg-fade"></div>
+  </div>
   <div class="hero__wm" id="heroWm">STUDIO V</div>
   <div class="container">
     <div class="hero__inner">
       <div class="hero__tag">
         <div class="hero__tag-line"></div>
-        <span>Virtual Production Stage &mdash; Daejeon, Korea</span>
+        <span>Virtual Production Stage &mdash; Daejeon StudioCube</span>
       </div>
       <h1 class="hero__h1 reveal is-visible">
-        Beyond<br><em>Reality</em>,<br>Inside <em>Studio&nbsp;V.</em>
+        Studio&nbsp;V<br><em>Virtual</em><br>Production Stage
       </h1>
       <p class="hero__sub reveal is-visible">
-        스튜디오큐브 V동 &mdash; 667평 규모 LED 볼륨 기반 버추얼 프로덕션 스테이지.<br>
-        메인 LED 월과 천장 LED를 중심으로 실시간 촬영 환경을 구성합니다.
+        스튜디오큐브 V동의 667평 규모 LED 볼륨 스튜디오입니다. 메인 LED 월, 천장 LED, 카메라 트래킹과 실시간 렌더링 파이프라인을 한 공간에서 운용합니다.
       </p>
+      <dl class="hero__facts reveal is-visible" aria-label="핵심 사양">
+        <div class="hero__fact"><dt>Studio</dt><dd>667평 / 2,204㎡</dd></div>
+        <div class="hero__fact"><dt>Main LED</dt><dd>60×8m</dd></div>
+        <div class="hero__fact"><dt>Resolution</dt><dd>21K×3K</dd></div>
+        <div class="hero__fact"><dt>Tracking</dt><dd>STYPE REDSPY</dd></div>
+      </dl>
       <div class="hero__btns reveal is-visible">
         <a href="./portfolio.html"   class="btn btn--primary">포트폴리오 보기</a>
         <a href="./contact.html" class="btn btn--ghost">촬영 문의</a>
